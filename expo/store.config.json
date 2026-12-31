@@ -1,0 +1,35 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "RNiche: Content Idea Score",
+        "subtitle": "Rank posts, niches and hooks",
+        "description": "Know which content idea deserves your time before you post it.\n\nRNiche scores each idea out of 100 and places it on your personal chart, so the strongest concepts rise to the top and the weak ones are easy to spot.\n\nType in your idea, add your niche and choose where you plan to post. You get a score, a clear explanation of why it ranks where it does, and a view of its potential.\n\nWhat you get:\n- A score out of 100 for every idea\n- A chart that ranks your ideas by position\n- A short explanation of why an idea ranks where it does\n- A stronger opening suggestion to sharpen your hook\n- Guidance on the format the idea is best made as\n- Optional account sign in to keep your ideas with you\n\nStop guessing what to create next. Score it, compare it, and make the one that stands out.",
+        "keywords": [
+          "creator",
+          "ranking",
+          "viral",
+          "hook",
+          "video",
+          "social",
+          "planner",
+          "brainstorm",
+          "trend",
+          "audience",
+          "caption"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "RNiche: Content Idea Score",
+        "shortDescription": "Score your content ideas out of 100, rank them and sharpen your hook.",
+        "fullDescription": "Deciding what to post next is hard. RNiche helps creators choose with confidence by giving every content idea a score out of 100 and placing it on a personal chart.\n\nEnter an idea, add your niche, and pick the platform where you plan to post. The app returns a score along with a clear breakdown of why the idea ranks where it does. Each result also shows its potential, so you can compare concepts side by side instead of relying on a gut feeling.\n\nHere is what you can do:\n- Score a post idea and see its position on your chart\n- Read a plain explanation of why it earned its rank\n- Get a stronger opening line to improve your hook\n- See the format each idea is best made as\n- Review the potential of every idea in one tap\n\nThe chart keeps your strongest concepts at the top, which makes planning a content calendar faster. Weak ideas are easy to spot and drop, and promising ones are easy to develop further.\n\nYou can sign in with an account to keep your work, and a privacy policy is available inside the app.\n\nWhether you make short videos, written posts or anything in between, this scoring tool gives you a quick, honest read on each idea. Try a few concepts, compare their scores, and pick the one worth creating."
+      }
+    }
+  }
+}
