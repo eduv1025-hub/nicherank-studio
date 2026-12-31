@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## RNiche architecture
+- The phone app in `expo/` is the product; the web app is only its backend and gets no pages of its own, so the preview keeps showing the phone app.
+- AI scoring runs only in `src/lib/idea-scoring.server.ts`, called from signed-in operations under `src/routes/api/public/`, because an open operation would let anyone spend the workspace's AI usage.
+- Chart order lives in `expo/lib/ranking.ts` (pure, tested with `bun test`), so every screen ranks ideas the same way.

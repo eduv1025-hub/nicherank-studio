@@ -10,33 +10,88 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth.$'
+import { Route as ApiPublicIdeasRouteImport } from './routes/api/public/ideas'
+import { Route as ApiPublicVersionRouteImport } from './routes/api/public/version'
+import { Route as ApiPublicIdeasIdRouteImport } from './routes/api/public/ideas.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicIdeasRoute = ApiPublicIdeasRouteImport.update({
+  id: '/api/public/ideas',
+  path: '/api/public/ideas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicVersionRoute = ApiPublicVersionRouteImport.update({
+  id: '/api/public/version',
+  path: '/api/public/version',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicIdeasIdRoute = ApiPublicIdeasIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ApiPublicIdeasRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/public/ideas': typeof ApiPublicIdeasRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/ideas/$id': typeof ApiPublicIdeasIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/public/ideas': typeof ApiPublicIdeasRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/ideas/$id': typeof ApiPublicIdeasIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/public/ideas': typeof ApiPublicIdeasRouteWithChildren
+  '/api/public/version': typeof ApiPublicVersionRoute
+  '/api/public/ideas/$id': typeof ApiPublicIdeasIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/api/auth/$'
+    | '/api/public/ideas'
+    | '/api/public/version'
+    | '/api/public/ideas/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/api/auth/$'
+    | '/api/public/ideas'
+    | '/api/public/version'
+    | '/api/public/ideas/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/auth/$'
+    | '/api/public/ideas'
+    | '/api/public/version'
+    | '/api/public/ideas/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiPublicIdeasRoute: typeof ApiPublicIdeasRouteWithChildren
+  ApiPublicVersionRoute: typeof ApiPublicVersionRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +103,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/ideas': {
+      id: '/api/public/ideas'
+      path: '/api/public/ideas'
+      fullPath: '/api/public/ideas'
+      preLoaderRoute: typeof ApiPublicIdeasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/version': {
+      id: '/api/public/version'
+      path: '/api/public/version'
+      fullPath: '/api/public/version'
+      preLoaderRoute: typeof ApiPublicVersionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/ideas/$id': {
+      id: '/api/public/ideas/$id'
+      path: '/$id'
+      fullPath: '/api/public/ideas/$id'
+      preLoaderRoute: typeof ApiPublicIdeasIdRouteImport
+      parentRoute: typeof ApiPublicIdeasRoute
+    }
   }
 }
 
+interface ApiPublicIdeasRouteChildren {
+  ApiPublicIdeasIdRoute: typeof ApiPublicIdeasIdRoute
+}
+
+const ApiPublicIdeasRouteChildren: ApiPublicIdeasRouteChildren = {
+  ApiPublicIdeasIdRoute: ApiPublicIdeasIdRoute,
+}
+
+const ApiPublicIdeasRouteWithChildren = ApiPublicIdeasRoute._addFileChildren(
+  ApiPublicIdeasRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiPublicIdeasRoute: ApiPublicIdeasRouteWithChildren,
+  ApiPublicVersionRoute: ApiPublicVersionRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
