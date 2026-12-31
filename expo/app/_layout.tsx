@@ -3,10 +3,10 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
 import Constants from "expo-constants";
 import { useFonts } from "expo-font";
-import { Stack, ThemeProvider } from "expo-router";
+import { Stack, ThemeProvider, useGlobalSearchParams } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { colorScheme } from "nativewind";
-import { useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
@@ -19,6 +19,7 @@ import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
+import { applySampleDataParam } from "../lib/sample-data";
 import { navigationThemes, palette, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
 
@@ -56,6 +57,15 @@ export const unstable_settings = {
   },
 };
 
+/** Turns the store-screenshot sample data on or off from the opened link. */
+function SampleDataLink() {
+  const flag = useGlobalSearchParams()["lovable-sample-data"];
+  useEffect(() => {
+    applySampleDataParam(flag);
+  }, [flag]);
+  return null;
+}
+
 export default function RootLayout() {
   const scheme = useAppColorScheme();
   const entranceReady = useEntranceReady();
@@ -90,6 +100,7 @@ export default function RootLayout() {
                 <LovablePreviewTextSelection />
                 <ReduceMotionSync />
                 <OSBridge />
+                <SampleDataLink />
                 <StatusBar style="auto" />
                 <ExpandHost>
                   <LovableApiGate>
