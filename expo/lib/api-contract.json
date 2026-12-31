@@ -226,7 +226,7 @@
     "src/lib/api-auth.server.ts": "sha256:c12e6943f3a7e396340aff50f630e1f78ec789352ce58ed69c778f0b11e953cc",
     "src/lib/api-route.ts": "sha256:fabfcda897ac0e5479e85ec6c8ea0939a3d89058eb8966cede6b41ce746247c0",
     "src/lib/api-schemas/idea.ts": "sha256:2dba7979bfb4581661b76aa9b3dfad0f89400a2164daa3df14ecf4a64cc765f3",
-    "src/lib/idea-scoring.server.ts": "sha256:39008ab7b06d0a3514db4281a41198f4fb8ceea4761eb6edac24933b2c0ccce4",
+    "src/lib/idea-scoring.server.ts": "sha256:e1d27ebb6ae5ef7a6833553384d32d4751d3e5db3388e2e2282347f725b531f6",
     "src/lib/lovable-auth-api.server.ts": "sha256:92d7408c5a1a0e892a20fc3be86eef3c4464d7ece2e9a70d8e58cb61f926f80b",
     "src/routes/api/public/ideas.$id.ts": "sha256:dcbdcb396dfd9fcb839894214d5217fca6037d50be764b2e66ae1caccfd07a1d",
     "src/routes/api/public/ideas.ts": "sha256:cb5b5efc8e00583a1dabaa44defa447ecb9d0759855d6230063f718ba8f65654",
